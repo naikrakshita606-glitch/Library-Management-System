@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple library management dashboard">
+    <title>{% block title %}Library Desk{% endblock %} · Library Desk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-mark">L</span>
+            <span>Library<span class="brand-light">Desk</span></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>▦</span> Dashboard</a>
+            <a class="{{ 'active' if request.endpoint in ('books', 'add_book', 'edit_book') else '' }}" href="{{ url_for('books') }}"><span>▤</span> Books</a>
+            <a class="{{ 'active' if request.endpoint in ('students', 'add_student', 'edit_student') else '' }}" href="{{ url_for('students') }}"><span>♙</span> Students</a>
+            <a class="{{ 'active' if request.endpoint == 'issue_book' else '' }}" href="{{ url_for('issue_book') }}"><span>⇧</span> Issue a book</a>
+            <a class="{{ 'active' if request.endpoint in ('history', 'return_book') else '' }}" href="{{ url_for('history') }}"><span>◷</span> Loan history</a>
+        </nav>
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <strong>Your library, organized.</strong>
+            <p>Keep track of books, readers, and returns all in one place.</p>
+        </div>
+        <div class="sidebar-footer">LIBRARY MANAGEMENT<br><span>Local admin workspace</span></div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div>
+            <div class="admin-chip"><span class="status-dot"></span> Admin workspace</div>
+        </header>
+        <section class="page-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-list" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </section>
+        <footer class="page-footer">Library Desk <span>·</span> A simple tool for a well-run library</footer>
+    </main>
+</body>
+</html>

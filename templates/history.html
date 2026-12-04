@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Loan history{% endblock %}
+{% block breadcrumb %}Loan history{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Loan history</h1><p class="subtitle">A complete record of issued and returned books.</p></div><a class="button button-primary" href="{{ url_for('issue_book') }}">＋ Issue a book</a></div>
+<section class="panel">
+    <div class="panel-heading"><div><h2>All transactions</h2><p>{{ loans|length }} loan record{{ '' if loans|length == 1 else 's' }}</p></div></div>
+    {% if loans %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>BOOK</th><th>STUDENT</th><th>ISSUED</th><th>DUE DATE</th><th>RETURNED</th><th>STATUS / ACTION</th></tr></thead>
+        <tbody>{% for loan in loans %}<tr>
+            <td><span class="book-cell"><span class="mini-book">▤</span><span><strong>{{ loan.title }}</strong><small class="table-subtext">{{ loan.author }}</small></span></span></td>
+            <td><strong class="normal-weight">{{ loan.full_name }}</strong><small class="table-subtext">{{ loan.email }}</small></td>
+            <td>{{ loan.issued_at[:10] }}</td><td>{{ loan.due_date }}</td><td>{{ loan.returned_at[:10] if loan.returned_at else '—' }}</td>
+            <td>{% if loan.returned_at %}<span class="badge badge-muted">Returned</span>{% else %}<form method="post" action="{{ url_for('return_book', loan_id=loan.id) }}"><button type="submit" class="button button-small button-return">Mark returned</button></form>{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<div class="empty-state"><span class="empty-icon">◷</span><strong>No loan records yet</strong><p>Books you issue will appear here along with their return status.</p><a class="button button-primary" href="{{ url_for('issue_book') }}">＋ Issue a book</a></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit book' if book else 'Add a book' }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('books') }}">Books</a> <span>/</span> {{ 'Edit book' if book else 'Add a book' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COLLECTION</p><h1>{{ 'Edit book' if book else 'Add a book' }}</h1><p class="subtitle">Enter the book details below. All fields are required.</p></div></div>
+<section class="panel form-panel">
+    <form method="post" class="form-grid">
+        <div class="field"><label for="title">Book title</label><input id="title" name="title" value="{{ book.title if book else request.form.get('title', '') }}" maxlength="200" required></div>
+        <div class="field"><label for="author">Author</label><input id="author" name="author" value="{{ book.author if book else request.form.get('author', '') }}" maxlength="150" required></div>
+        <div class="field"><label for="category">Category</label><input id="category" name="category" value="{{ book.category if book else request.form.get('category', '') }}" maxlength="80" placeholder="e.g. Computer Science" required></div>
+        <div class="field"><label for="isbn">ISBN</label><input id="isbn" name="isbn" value="{{ book.isbn if book else request.form.get('isbn', '') }}" maxlength="30" required><small>Use a unique ISBN or catalogue identifier.</small></div>
+        <div class="field"><label for="total_copies">Total copies</label><input id="total_copies" name="total_copies" type="number" min="1" max="10000" value="{{ book.total_copies if book else request.form.get('total_copies', 1) }}" required><small>Must be at least the number of copies currently on loan.</small></div>
+        <div class="form-actions"><a class="button button-quiet" href="{{ url_for('books') }}">Cancel</a><button class="button button-primary" type="submit">{{ 'Save changes' if book else 'Add book' }}</button></div>
+    </form>
+</section>
+{% endblock %}

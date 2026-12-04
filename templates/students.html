@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block breadcrumb %}Students{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h1>Students</h1><p class="subtitle">Manage the readers registered with your library.</p></div><a class="button button-primary" href="{{ url_for('add_student') }}">＋ Register a student</a></div>
+<section class="panel">
+    <div class="panel-heading"><div><h2>Registered students</h2><p>{{ students|length }} student{{ '' if students|length == 1 else 's' }}</p></div></div>
+    {% if students %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>STUDENT</th><th>EMAIL</th><th>PHONE</th><th>ACTIVE LOANS</th><th>REGISTERED</th><th>ACTIONS</th></tr></thead>
+        <tbody>{% for student in students %}<tr>
+            <td><span class="student-cell"><span class="avatar">{{ student.full_name[:1]|upper }}</span><strong>{{ student.full_name }}</strong></span></td><td>{{ student.email }}</td><td>{{ student.phone }}</td><td><span class="badge {{ 'badge-warn' if student.active_loans else 'badge-muted' }}">{{ student.active_loans }}</span></td><td>{{ student.created_at[:10] }}</td>
+            <td><div class="row-actions"><a class="action-link" href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a><form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student? Students with loan history cannot be deleted.');"><button class="action-link danger-link" type="submit">Delete</button></form></div></td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<div class="empty-state"><span class="empty-icon">♙</span><strong>No students registered</strong><p>Register students to start issuing books.</p><a class="button button-primary" href="{{ url_for('add_student') }}">＋ Register a student</a></div>{% endif %}
+</section>
+{% endblock %}

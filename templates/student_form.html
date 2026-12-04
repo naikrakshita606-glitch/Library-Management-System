@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit student' if student else 'Register a student' }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('students') }}">Students</a> <span>/</span> {{ 'Edit student' if student else 'Register student' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h1>{{ 'Edit student' if student else 'Register a student' }}</h1><p class="subtitle">Enter the student's contact information.</p></div></div>
+<section class="panel form-panel"><form method="post" class="form-grid">
+    <div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" value="{{ student.full_name if student else request.form.get('full_name', '') }}" maxlength="100" required></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" value="{{ student.email if student else request.form.get('email', '') }}" maxlength="150" required></div>
+    <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" value="{{ student.phone if student else request.form.get('phone', '') }}" maxlength="30" required></div>
+    <div class="form-actions"><a class="button button-quiet" href="{{ url_for('students') }}">Cancel</a><button class="button button-primary" type="submit">{{ 'Save changes' if student else 'Register student' }}</button></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Issue a book{% endblock %}
+{% block breadcrumb %}Issue a book{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue a book</h1><p class="subtitle">Choose an available book and a registered student.</p></div></div>
+<section class="panel form-panel">
+    {% if books and students %}
+    <form method="post" class="form-grid">
+        <div class="field"><label for="book_id">Book</label><select id="book_id" name="book_id" required><option value="">Select a book</option>{% for book in books %}<option value="{{ book.id }}" {{ 'selected' if request.form.get('book_id') == book.id|string else '' }}>{{ book.title }} — {{ book.author }} ({{ book.available_copies }} available)</option>{% endfor %}</select></div>
+        <div class="field"><label for="student_id">Student</label><select id="student_id" name="student_id" required><option value="">Select a student</option>{% for student in students %}<option value="{{ student.id }}" {{ 'selected' if request.form.get('student_id') == student.id|string else '' }}>{{ student.full_name }} — {{ student.email }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="due_date">Due date</label><input id="due_date" name="due_date" type="date" min="{{ today }}" value="{{ request.form.get('due_date', '') }}" required><small>Choose today or a future date.</small></div>
+        <div class="form-actions"><a class="button button-quiet" href="{{ url_for('dashboard') }}">Cancel</a><button class="button button-primary" type="submit">Issue book</button></div>
+    </form>
+    {% else %}
+    <div class="empty-state"><span class="empty-icon">⇧</span><strong>Not quite ready to issue a book</strong><p>{% if not books and not students %}Add at least one book and register a student first.{% elif not books %}There are no available copies. Return a book or add stock first.{% else %}Register a student before issuing a book.{% endif %}</p><div class="empty-actions">{% if not books %}<a class="button button-quiet" href="{{ url_for('add_book') }}">＋ Add a book</a>{% endif %}{% if not students %}<a class="button button-primary" href="{{ url_for('add_student') }}">＋ Register a student</a>{% endif %}</div></div>
+    {% endif %}
+</section>
+{% endblock %}

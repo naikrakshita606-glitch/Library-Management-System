@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block breadcrumb %}Books{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">COLLECTION</p><h1>Books</h1><p class="subtitle">Manage titles, stock, and availability.</p></div>
+    <a class="button button-primary" href="{{ url_for('add_book') }}">＋ Add a book</a>
+</div>
+<section class="panel">
+    <div class="panel-heading"><div><h2>Book catalogue</h2><p>{{ books|length }} result{{ '' if books|length == 1 else 's' }}{% if search %} for “{{ search }}”{% endif %}</p></div>
+        <form class="search-form" method="get" action="{{ url_for('books') }}"><label class="sr-only" for="book-search">Search by title or author</label><span>⌕</span><input id="book-search" type="search" name="q" value="{{ search }}" placeholder="Search title or author"><button type="submit">Search</button></form>
+    </div>
+    {% if books %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>ISBN</th><th>AVAILABLE</th><th>TOTAL</th><th>ACTIONS</th></tr></thead>
+            <tbody>{% for book in books %}
+            <tr>
+                <td><span class="book-cell"><span class="mini-book">▤</span><strong>{{ book.title }}</strong></span></td><td>{{ book.author }}</td><td><span class="category-tag">{{ book.category }}</span></td><td class="muted">{{ book.isbn }}</td>
+                <td><span class="availability {{ 'out-of-stock' if book.available_copies == 0 else '' }}">{{ book.available_copies }} available</span></td><td>{{ book.total_copies }}</td>
+                <td><div class="row-actions"><a class="action-link" href="{{ url_for('edit_book', book_id=book.id) }}">Edit</a><form method="post" action="{{ url_for('delete_book', book_id=book.id) }}" onsubmit="return confirm('Delete this book? Books with loan history cannot be deleted.');"><button class="action-link danger-link" type="submit">Delete</button></form></div></td>
+            </tr>
+            {% endfor %}</tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><span class="empty-icon">▤</span><strong>{{ 'No matching books' if search else 'Your catalogue is empty' }}</strong><p>{{ 'Try a different title or author.' if search else 'Add your first book to start building the collection.' }}</p>{% if not search %}<a class="button button-primary" href="{{ url_for('add_book') }}">＋ Add a book</a>{% endif %}</div>
+    {% endif %}
+</section>
+{% endblock %}
